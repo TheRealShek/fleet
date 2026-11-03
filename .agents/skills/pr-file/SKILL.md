@@ -1,6 +1,6 @@
 ---
 name: pr-file
-description: Use for requested pull requests lacking templates or including UI changes.
+description: Use when preparing or updating pull requests.
 ---
 
 # PR Filing
@@ -19,9 +19,37 @@ Follow `commit-work` for local commits and the global Git rules for publishing. 
 
 ## UI screenshots
 
-When the user requests a PR with UI changes, include labeled before and after screenshots in its description, even when using a PR template. Capture the actual base and changed UI with the same viewport and state, without changing the user's focus or overwriting their work. Use image URLs reviewers can access and verify they render. If capture or upload fails, report the blocker.
+Include before and after screenshots only when the PR makes a noticeable visual change, such as layout, styling, text, or a visible interaction state. Apply this rule even when using a PR template. Changes to UI code alone do not require screenshots. For behavior-only changes with no visible difference, report the relevant interaction checks instead.
+
+Choose a state that shows the change. Capture the actual base and changed UI with the same viewport, data, and interaction steps, without changing the user's focus or overwriting their work. For a focus change, for example, show the affected control after the same keyboard steps in both versions. Inspect both captures for stale frames, loading overlays, or unrelated differences that obscure the comparison. Omit pairs that show no relevant difference. If a required comparison cannot be captured reliably or uploaded, report the blocker without substituting unrelated images.
+
+When a visual change is small or easy to miss, add a thin, high-contrast outline box around the affected area in both screenshots. Mark corresponding areas with the same box style and enough padding to keep borders, text, and focus outlines visible. Keep enough surrounding UI to show where the change is. Preserve the original captures and annotate copies without altering the UI pixels inside the boxes. Identify the boxes as annotations in the caption, and inspect the annotated images at the size shown in the PR body to confirm the change remains visible.
+
+Stack each pair vertically, with Before above After. Give each image its own label and paragraph. Use descriptive alt text and image URLs reviewers can access. Verify both images render in the PR description.
+
+Before each pair, name the screen and state, give any steps needed to reach it, and tell the reviewer exactly what to inspect and what changed. A generic label such as "native picker" is insufficient. Do not claim screenshots prove keyboard routing, timing, or other behavior they cannot show.
+
+Use this layout, replacing the placeholders with observed details and accessible image URLs:
+
+```markdown
+Process picker, after pressing Tab: compare the Scan button's focus outline.
+
+**Before**
+
+![Scan button before the focus change](BEFORE_IMAGE_URL)
+
+**After**
+
+![Scan button after the focus change](AFTER_IMAGE_URL)
+```
 
 For Hyprland windows, use `grim -T <identifier> <output.png>`. Get the identifier from the Wayland foreign-toplevel list, not the `hyprctl` window address. This also works on inactive workspaces.
+
+## Non-UI function flows
+
+For non-UI changes that alter behavior across multiple functions, include simple Before and After Mermaid flowcharts in the PR description, even with a PR template. Show the affected call or data flow, the changed decision or failure path, and its result. Use actual function names from the base and final code. Explain what the reviewer should compare in one sentence.
+
+Keep each diagram focused on one behavior. Use multiple small comparison pairs when the PR changes separate flows. Stack each pair vertically, with a labeled Before diagram above a labeled After diagram in separate fenced `mermaid` blocks so GitHub renders them. Use `flowchart TD` for top-to-bottom flow within each diagram. Omit unchanged internals and do not invent calls or imply the diagram proves runtime behavior. Pure renames, formatting, and documentation changes do not need function-flow diagrams.
 
 ## Write
 
@@ -41,7 +69,7 @@ Use `Fixes #123` only when the PR fully resolves the issue and targets the defau
 
 ## Description limits
 
-- Keep the description under 200 words, excluding screenshot markup and required template boilerplate. Treat this as a ceiling, not a target.
+- Keep the description under 200 words, excluding screenshot markup, Mermaid blocks, and required template boilerplate. Treat this as a ceiling, not a target.
 - Summarize related changes together. Omit file-by-file inventories, repeated checks, and debugging history.
 - State what validation passed, failed, or was skipped. Keep details that affect confidence in the change.
 - Put breaking changes first. Exceed the word limit only for necessary breaking-change or migration instructions, or when the user requests more detail.
@@ -51,3 +79,11 @@ Use `Fixes #123` only when the PR fully resolves the issue and targets the defau
 1. Open a ready PR when the work is complete. Open a draft only when the user requests one.
 2. Verify the title, base, head, description, URL, and issue references. When using `Fixes`, confirm GitHub lists the closing issue.
 3. Report the PR link and any failed checks or blockers.
+
+## Babysit and merge
+
+When asked to babysit, follow the global monitoring and ownership rules. Before merging, confirm that relevant local tests, required CI, and requested acceptance checks pass for the final code. Green status checks alone are insufficient, especially when CI is absent or only checks security or style.
+
+For keyboard, focus, or other desktop interaction changes, verify the real input path and displayed result when they are part of the requested behavior. Events dispatched directly into the app do not establish OS input routing, and an inactive-window capture may not establish the displayed result. Measure frame latency only when timing is part of the requirement or acceptance criteria.
+
+Complete independent checks first. If remaining tests need desktop control, prepare a bounded test with the exact app, inputs, expected results, duration, and restoration steps. As the last step before desktop testing, ask about that concrete test and follow the global desktop-testing permission rule. Do not silently replace a required test with a weaker check or merge while it remains incomplete. If blocked, report what remains and keep the PR unmerged unless the user explicitly accepts that specific gap.

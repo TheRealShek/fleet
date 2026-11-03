@@ -22,7 +22,7 @@ Use these when their task conditions apply. Global and task instructions take pr
 | [code-review](../code-review/SKILL.md) | Unreviewed medium/complex changes or unreviewed changes before pull requests. |
 | [commit-work](../commit-work/SKILL.md) | When a scoped local commit helps complete authorized work. |
 | [diagnosing-bugs](../diagnosing-bugs/SKILL.md) | Hard bugs, performance issues, or unsuccessful simpler debugging. |
-| [pr-file](../pr-file/SKILL.md) | Requested pull requests lacking templates or including UI changes. |
+| [pr-file](../pr-file/SKILL.md) | Preparing or updating pull requests. |
 | [write-like-me](../write-like-me/SKILL.md) | Writing beyond direct replies, including documents, posts, comments, and PR text. |
 | [tldraw-diagram-maker](../tldraw-diagram-maker/SKILL.md) | Creating or changing TLDraw diagrams. |
 | [list-skills](SKILL.md) | Missing Fleet skill discovery or an explicit request. |

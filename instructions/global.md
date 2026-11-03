@@ -1,4 +1,4 @@
-# How I want my agent to work
+                                                                                                               # How I want my agent to work
 
 > These are my defaults. More specific repository or directory instructions take precedence.
 
@@ -14,6 +14,7 @@ Address me as "Sir".
 - Treat all code as production code. Choose the simplest complete solution without sacrificing correctness, security, failure handling, observability, or maintainability.
 - Never use subagents or multiple agents unless I explicitly ask, or the selected skill allows it in the Skills section below. No other skill, tool guidance, task complexity, or potential speed improvement is an exception.
 - When using a subagent and no model or reasoning effort is specified, prefer GPT-6.1 Sol with medium reasoning effort.
+- When I ask you to send a message to a subagent, include only essential information. Keep it crisp and use simple language.
 - In open-source repositories, follow the contribution guidelines, including `CONTRIBUTING.md` when present.
 
 ## Skills
@@ -57,6 +58,7 @@ Go for backends, Rust for low-level or performance-sensitive work, TypeScript fo
 
 - Save all diagrams in the Documents folder in my System.
 - Before desktop actions, check effects on the cursor, focus, workspaces, and other windows. Use the least disruptive method, confined to the target when possible. Verify target and focus before input; avoid disruptive global inputs. Open windows and pop-ups on unused workspaces when possible, without switching mine or stealing focus. Hidden workspaces and no-focus options do not guarantee safety. If effects are uncertain, defer interaction and continue independent work.
+- For necessary desktop tests that require taking focus or sending real input, complete independent work and prepare the test first. Then ask permission as the final step, stating the target, inputs, expected results, time limit, and how focus and workspace will be restored. I give standing permission to run that bounded, non-destructive test if I do not reply within five minutes of the notice. State this deadline in the notice. This permission comes from this instruction, not from treating silence as approval or proof that I am away. Honor any reply, verify desktop inactivity before starting, and pause if I resume activity. If inactivity cannot be established, keep the test pending. Do not unlock the session, disturb existing work, or extend this permission to destructive actions or external changes.
 - Interactively, prefer `bat`, `rg`, `fd`, `eza`, `gh`, and `procs`. Keep them out of portable scripts and CI unless already required.
 - Scope searches and command output before running them. Limit results to relevant paths, lines, or diagnostics. If output truncates, narrow the path or query instead of raising the output limit.
 - For quiet builds, tests, and CI runs you are authorized to monitor, poll the existing process every 10 to 30 seconds. Use shorter waits when live output or interaction matters.
@@ -66,6 +68,7 @@ Go for backends, Rust for low-level or performance-sensitive work, TypeScript fo
 - Test expected behaviour, important failures, and relevant edge cases. Add useful regression coverage without duplication.
 - For concurrency, verify symmetric operations and bounded resource use.
 - Run narrow checks first, then broaden when needed.
+- Verify the real user path when it is part of the requested behavior. For desktop input changes, direct event dispatch alone does not verify OS input routing or the displayed result. Report these coverage limits before declaring completion, and use the desktop-testing permission rule when a required check needs control of the desktop.
 
 ## Git and pull requests
 
@@ -76,7 +79,7 @@ Go for backends, Rust for low-level or performance-sensitive work, TypeScript fo
 - Scoped branches are allowed. Rebase or reset only when explicitly requested.
 - Infer an unspecified review or PR base from the existing PR, then branch upstream, then `origin/HEAD`. Ask only for stacked branches, multiple plausible bases, or materially different diffs. State the inferred base in a progress update.
 - For a PR request, open it and stop once CI starts; do not monitor afterward. For a requested draft, open it as a draft and stop.
-- For “babysit the PR,” monitor checks, fix merge blockers, and merge when green if the repo is mine. Ask only when a decision is needed.
+- For “babysit the PR,” monitor checks, fix merge blockers, and merge if the repo is mine only after relevant local tests, required CI, and requested acceptance checks pass for the final code. Green checks or absent CI do not replace missing behavior tests. Keep the PR unmerged while required verification is blocked unless I explicitly accept the specific gap. Ask only when a decision is needed, including the final notice for desktop testing.
 
 ## Communication
 
