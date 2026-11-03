@@ -32,3 +32,16 @@ A fresh Codex app-server `skills/list` request with `forceReload` discovered an 
 The skill validator, metadata, Markdown references, whitespace, and all three global symlinks were checked. Codex, Claude, and Antigravity links resolve to the same canonical skill and readable profile. Fresh Claude and Antigravity conversation discovery was not tested.
 
 These are small behavioural tests and a qualitative comparison with calibration material. They do not guarantee results across every topic. The evidence is strongest for technical explanation and research discussion. Personal writing remains a conservative adaptation of those habits.
+
+## Document context and scope, 31 October 2026
+
+The earlier README experiment shortened sentences while retaining nearly every source detail. The entrypoint's preservation rule and the evaluator's fact-inventory check encouraged that result. The skill now chooses content from the reader's task and the document's role, inspects nearby documentation, and checks structure before sentence style. Essential steps, accurate claims, explicit preservation requests, and relevant qualifications still apply.
+
+Three fresh writers used the installed skill. The parent independently inspected two Shambles README drafts and nine synthetic outputs across three batches. Writers inspected relevant project sources; the parent checked supporting project documents without reading the original README. Temporary requests, drafts, context maps, and reviews were saved under `/tmp/fleet-context-test.Pgeica/`, not as voice references.
+
+- Both README drafts kept suitability, prerequisites, launch effects, a disposable demo, and the basic workflow. Detailed controls, internals, and evidence went to existing documents whose coverage was inspected. Relative link targets and anchors passed checks against the source repository.
+- A fictional CLI README used existing usage and development documents. A separate README without supporting docs retained commands, overwrite behavior, exit statuses, and limitations without inventing links.
+- Complete key-rotation and queue-recovery procedures retained prerequisites, guarded resume, failure paths, and escalation. The decision brief selected evidence and unknown costs without importing unrelated internal notes.
+- Existing release-note, procedure, research, and exact-quotation cases retained their requested formats, facts, and qualifications. The procedure repeated a success check and the research passage ended with a recap; the writer corrected both under the unchanged requests. Their final lengths were 101 and 150 words, within their requested ranges. The quotation case retained its exact wording and met its 100 to 140 word range at 105 words.
+
+The corrected second batch and fresh third batch revealed no further actionable findings in parent review. The final README, unchanged-source checksum, JSON fixtures, whitespace, and three global skill links passed checks. This is qualitative writing evaluation, not application testing or proof that every future document will choose its scope correctly. Fresh cross-provider discovery was not retested.

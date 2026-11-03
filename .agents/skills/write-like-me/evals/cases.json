@@ -1,5 +1,20 @@
 [
   {
+    "id": "readme-context",
+    "file": "readme-context.md",
+    "request": "Use $write-like-me to write a README for new users of the fictional local CLI Ledgerlet. Available project context: it imports CSV expenses into a local SQLite database; Python 3.12 is required; install with pip install . and run ledgerlet import expenses.csv --dry-run to preview, then ledgerlet import expenses.csv to write. Imports reject duplicate transaction IDs. This is a preview release; keep a backup before writing to a real ledger. Existing docs/usage.md covers column mapping, date formats, duplicate errors, and exports; docs/development.md covers test setup and parser internals; docs/benchmarks.md records one synthetic 500-row run on a developer laptop. The old README includes every column mapping, all parser classes, individual test names, and that benchmark, mixed before installation. All three document destinations exist. Return only the README."
+  },
+  {
+    "id": "full-procedure-context",
+    "file": "full-procedure-context.md",
+    "request": "Use $write-like-me to write the complete operator procedure for rotating a fictional local application's signing key. This is the procedure itself, not a README. Only supplied context: stop accepting new jobs; wait until the active-job count is zero; copy keys.json to a new backup path without overwriting an existing file; run toykeys rotate keys.json; run toykeys verify keys.json; resume jobs only after verification succeeds. If rotation or verification fails, leave jobs paused, restore keys.json from the backup, verify the restored file, and resume only if that verification succeeds. If restoration verification fails, leave jobs paused and escalate to the on-call operator. The old key remains valid for 24 hours. No other guides exist. Return the procedure without inventing commands, controls, or an execution claim."
+  },
+  {
+    "id": "decision-brief-context",
+    "file": "decision-brief-context.md",
+    "request": "Use $write-like-me to turn these fictional project notes into a decision brief for the maintainer choosing whether to enable background sync by default. Keep the decision unresolved. The feature currently requires opt-in; sync retries after a connection failure; one trial with 12 test devices found 9 completed within a minute, while 3 needed a retry; battery use and metered-network costs were not measured. docs/sync-design.md exists and covers queue ownership, retry mechanics, and the module map. The notes also list 18 internal class names and a history of colour changes to the settings dialog. The maintainer needs to know the benefit, the evidence, and what remains unknown before deciding. Return only the brief."
+  },
+  {
     "id": "explainer",
     "file": "explainer.md",
     "request": "Use $write-like-me to write a 180 to 240 word conversational blog passage for someone puzzled by why a disk can stay full after deleting a file. Use these supplied facts: a directory entry names a file; a running process can keep a file open through a file descriptor; unlinking the last name doesn't reclaim the file's space until the last open reference is closed; a log-writing process can therefore keep writing to an unlinked file; the application's supported log-reopen mechanism can release that old reference. No commands are requested. Explain the mechanism using a simple analogy whose limits you make clear. Do not invent personal testing or make claims about any named product."

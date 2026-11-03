@@ -15,7 +15,9 @@ Read [references/voice-analysis.md](references/voice-analysis.md) when checking 
 
 Follow the user's subject, audience, format, and length. Use personal reflection for journal entries and conversational explanation for explanatory pieces. Select research, procedural, or short-note mode when the task calls for it. Do not turn every assignment into a technical tutorial.
 
-Preserve the supplied facts and the writer's actual position. Never invent personal history, projects, affiliations, names, social handles, or claims of having tested something. Keep calibration samples free of identifying names, handles, and source URLs. Mark missing factual details rather than inventing them.
+Before drafting a document, use the profile's context and scope check to decide what belongs in it.
+
+Keep selected facts accurate and preserve the writer's actual position. Follow explicit preservation requirements; otherwise select details for the document's purpose rather than copying every source fact. Never invent personal history, projects, affiliations, names, social handles, or claims of having tested something. Keep calibration samples free of identifying names, handles, and source URLs. Mark missing factual details rather than inventing them.
 
 Draft, then run the profile's calibration checklist. Keep its questions, occasional fragments, parenthetical definitions, and colloquial phrasing when they serve the explanation. Do not flatten them into generic formal prose during cleanup.
 

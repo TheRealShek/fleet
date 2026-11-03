@@ -8,7 +8,8 @@ Keep generated drafts and execution logs in a temporary directory outside the re
 
 Inspect the output independently of the writer's self-assessment. Check:
 
-- Supplied facts, measurements, narrator, units, uncertainty, exact quotations, and identifiers survive.
+- Retained facts, measurements, narrator, units, uncertainty, exact quotations, and identifiers stay accurate. Explicit preservation requirements are met. Essential steps and qualifications survive; supporting details may be omitted or linked when the document's role warrants it.
+- Documents use the available context and serve their intended readers. Check section order, topic ownership, and whether linked destinations actually cover deferred material. A shorter document or a complete inventory of source literals is not by itself a pass.
 - Word limits and explicit formats are met, or an unavoidable conflict is reported honestly. Never count a shorter output as a length pass. Fuller input is a separate test, not a retroactive pass for sparse input.
 - The opening, prerequisite detour, mechanism, example, and return to the original question fit the content. Compare the pattern against the source analysis rather than counting catchphrases.
 - Research prose makes a supported local judgment and explains the mechanism. It does not repeat a generic caution template in place of an argument.

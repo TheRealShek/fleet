@@ -20,8 +20,19 @@ For nontechnical writing, preserve the same directness, concrete situations, and
 
 For journal entries, write from the user's supplied experiences and feelings. Preserve their first-person perspective and the order of events when it matters. Let the observation stand without inventing a lesson, a diagnosis, or a resolution. Use the user's own writing samples to refine the voice when they are available.
 
+## Context and scope before drafting
+
+- Identify the reader, their task, and the document's role before choosing sections.
+- Read the relevant source material and nearby docs. Use the old draft as evidence, not a required outline. If context is unavailable, state the gap rather than inventing it.
+- Keep what helps the reader understand, decide, or act here. Group it in the order they need it; give each topic one home.
+- For a project README, lead with purpose, current suitability, and getting started. Link existing guides for detailed usage, architecture, and evidence when readers need them. Do not force this structure onto other documents.
+- Preserve accuracy, essential steps, and qualifications beside the claims or actions they limit. A rewrite need not retain every source detail unless requested. Link supporting detail only when the destination exists and covers it; do not silently discard needed instructions or create extra documents unasked.
+- Review the outline and content before polishing sentences. Remove sections that serve no reader need. Do not make a needed guide shallow merely to make it short.
+
 ## Sentence construction and rhythm
 
+- Cut filler and repetition.
+- Keep the detail readers need to understand and act correctly.
 - Mix short consequences with medium explanations. Use roughly 12 to 20 words as a drafting center of gravity, not a per-sentence quota.
 - Allow a longer sentence when a condition and its consequence belong together. Split it if the reader must hold several unrelated conditions in memory.
 - Place a short sentence after dense material when it makes the consequence clearer. Do not make every sentence equally short.
@@ -253,6 +264,7 @@ Do not blacklist a necessary technical word simply because it also appears in AI
 
 Before returning the writing, verify:
 
+- [ ] The document serves a clear reader task. Sections belong here, follow the reader's needs, and avoid duplicating linked docs. Essential steps and qualifications remain usable.
 - [ ] The mode fits the requested format and audience. The piece has not become a tutorial merely because this profile uses technical examples.
 - [ ] The opening reaches a real situation, task, question, or answer immediately.
 - [ ] Sentences vary in length. Dense explanations have room to breathe without becoming a chain of theatrical fragments.
