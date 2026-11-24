@@ -24,7 +24,7 @@ Skills Root Path: `/Drive2/Coding_Skills/Personal/fleet/.agents/skills/`
 - Use these without being asked when their description matches the task: `rust-conventions`, `go-conventions`, `code-review`, `diagnosing-bugs`, `pr-file`, `write-like-me`, `tldraw-diagram-maker`. Rust and Go conventions apply only when writing or changing code.
 - Use any other skill only when I name it. `html-communication` needs an explicit HTML PPT request.
 - Only `code-review` and `grill-with-docs` may use subagents without my request.
-- Before handing off substantial or autonomous work, run `code-review` if the changes could cause issues downstream; do not wait only for a commit or PR. If the reviewer subagent fails or is unavailable, stop and ask me how to proceed instead of silently skipping it. Use one reviewer by default; use two only for concurrency, data preservation, security, or when requested.
+- Before handing off substantial or autonomous work, run `code-review` if the changes could cause issues downstream. Review only the new unreviewed delta and its callers. Never re-review work already covered in the thread, and skip follow-up fixes that add no new risks. If the reviewer subagent fails, stop and ask me how to proceed. Use one reviewer by default. Use two only for concurrency, data preservation, security, or when requested.
 
 ## Authority and scope
 

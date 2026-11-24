@@ -17,7 +17,7 @@ description: Review risky changes or explicitly requested code audits.
 
 Automatic reviews cover the task's changes and affected callers. PR reviews cover the proposed PR diff. Whole-repository audits require an explicit request; inspect the requested tree or areas without requiring a diff or an originating feature spec.
 
-Reuse completed reviews that cover the current changes. Review only substantive additions and their affected interactions. Record the reviewed scope, baseline, and unresolved findings in the conversation or handoff; do not create tracking files merely for review bookkeeping.
+Reuse completed reviews from earlier turns. Review only the new unreviewed delta and its affected callers. Do not re-audit commits covered in a previous turn, and skip re-review when fixes add no new risks.
 
 Identify pre-existing changes and unclear ownership without attributing them to this task or silently expanding its scope. Include pre-existing edits that belong to the requested PR or audit scope. Ask before changing edits the current agent did not make or whose ownership is unclear.
 
