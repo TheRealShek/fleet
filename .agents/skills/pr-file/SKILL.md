@@ -12,10 +12,10 @@ description: Use when preparing or updating pull requests.
 3. Check for an existing PR for the branch. Update or report it instead of creating a duplicate.
 4. Read each issue before linking it and confirm how the change relates to it.
 5. Run the relevant tests and record the results.
-6. Use `code-review` against the actual base branch if the complete current diff has not already been reviewed. Reuse a review that still covers the final diff.
+6. Apply `code-review`'s trigger and reuse rules to the proposed PR diff, using the actual base branch.
 7. Address valid findings and rerun relevant tests before opening the PR. If a fix is not authorized, stop and report the finding instead.
 
-Follow `commit-work` for local commits and the global Git rules for publishing. Keep code changes within the authorized scope.
+Follow the global Git rules for local commits and publishing. Keep code changes within the authorized scope.
 
 ## UI screenshots
 
@@ -45,11 +45,17 @@ Process picker, after pressing Tab: compare the Scan button's focus outline.
 
 For Hyprland windows, use `grim -T <identifier> <output.png>`. Get the identifier from the Wayland foreign-toplevel list, not the `hyprctl` window address. This also works on inactive workspaces.
 
-## Non-UI function flows
+## High-level change diagrams
 
-For non-UI changes that alter behavior across multiple functions, include simple Before and After Mermaid flowcharts in the PR description, even with a PR template. Show the affected call or data flow, the changed decision or failure path, and its result. Use actual function names from the base and final code. Explain what the reviewer should compare in one sentence.
+For behavior changes involving interacting components or state transitions, include one high-level Before/After Mermaid comparison by default. Show the affected components, their relationships, and the changed behavior or outcome. Omit the comparison only when it adds no useful understanding beyond the prose. Use function names only when they help explain the change, and verify them against the base and final code. Changes spanning multiple functions alone do not require diagrams.
 
-Keep each diagram focused on one behavior. Use multiple small comparison pairs when the PR changes separate flows. Stack each pair vertically, with a labeled Before diagram above a labeled After diagram in separate fenced `mermaid` blocks so GitHub renders them. Use `flowchart TD` for top-to-bottom flow within each diagram. Omit unchanged internals and do not invent calls or imply the diagram proves runtime behavior. Pure renames, formatting, and documentation changes do not need function-flow diagrams.
+Combine related changes into that single comparison pair. Add another pair only when it explains a distinct, important relationship that the first pair and short prose cannot explain clearly. Do not create a pair for every fix or function.
+
+Before each diagram or comparison pair, name the scenario and explain what the reviewer should look at. For a pair, also give each diagram a short caption describing the old or new behavior. Stack the labeled Before and After diagrams vertically in separate fenced `mermaid` blocks. After the complete pair, add a Markdown horizontal rule (`---`) on its own line, with a blank line above and below. Keep the pair together without a separator between its diagrams.
+
+Use both width and height when the relationships benefit from it. Arrange stages across the page and branches or related components vertically, using subgraphs and direction settings where useful. Avoid long single-row or single-column chains. Choose the layout around the relationships without adding artificial branches or forcing a grid. Check that labels remain readable at PR-body width and that arrows are easy to follow.
+
+Omit unchanged internals and repeated prose. Do not invent calls or imply that a diagram proves runtime behavior. Pure renames, formatting, and documentation changes do not need diagrams.
 
 ## Write
 
@@ -70,6 +76,7 @@ Use `Fixes #123` only when the PR fully resolves the issue and targets the defau
 ## Description limits
 
 - Keep the description under 200 words, excluding screenshot markup, Mermaid blocks, and required template boilerplate. Treat this as a ceiling, not a target.
+- Keep the whole description easy to scan, including diagrams and screenshots. Excluding Mermaid syntax from the word limit does not justify extra diagrams.
 - Summarize related changes together. Omit file-by-file inventories, repeated checks, and debugging history.
 - State what validation passed, failed, or was skipped. Keep details that affect confidence in the change.
 - Put breaking changes first. Exceed the word limit only for necessary breaking-change or migration instructions, or when the user requests more detail.

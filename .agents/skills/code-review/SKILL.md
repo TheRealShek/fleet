@@ -1,48 +1,51 @@
 ---
 name: code-review
-description: Use for unreviewed medium/complex changes or unreviewed changes before pull requests.
+description: Review risky changes or explicitly requested code audits.
 ---
 
-Two-axis review of all changes since a fixed point the user supplies, including working-tree changes:
+# Code review
 
-- **Standards**: does the code conform to this repo's documented coding standards?
-- **Spec**: does the code faithfully implement the originating issue / spec?
+## Decide whether to review
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
+- Review when explicitly requested, within the requested scope. Honor repository-specific overrides and the user's limits.
+- Automatically review unreviewed changes with meaningful correctness, security, data-preservation, concurrency, resource-lifetime, or integration risks. Name the concrete risk before launching a reviewer. File count and line count do not decide this.
+- Skip automatic review for routine wording, formatting, static appearance, and simple configuration-value changes when they introduce none of those risks. A small diff can still qualify when it changes behavior with those risks.
+- A commit, push, or PR request alone does not require an independent review. Still inspect the diff and run relevant checks.
+- Review a completed change set after relevant checks and before publishing or activating consequential behavior. Do not automatically review each intermediate adjustment. A new substantive request in the same conversation can justify another review.
 
-If `docs/agents/issue-tracker.md` exists, follow it when retrieving linked issues. Otherwise use the repository's documented tracker workflow or the available tracker integration.
+## Set the scope and reuse coverage
 
-## Process
+Automatic reviews cover the task's changes and affected callers. PR reviews cover the proposed PR diff. Whole-repository audits require an explicit request; inspect the requested tree or areas without requiring a diff or an originating feature spec.
 
-### 1. Pin the fixed point
+Reuse completed reviews that cover the current changes. Review only substantive additions and their affected interactions. Record the reviewed scope, baseline, and unresolved findings in the conversation or handoff; do not create tracking files merely for review bookkeeping.
 
-Whatever the user said is the fixed point, such as a commit SHA, branch name, tag, `main`, `HEAD~5`, etc. If they didn't specify one, ask for it.
+Identify pre-existing changes and unclear ownership without attributing them to this task or silently expanding its scope. Include pre-existing edits that belong to the requested PR or audit scope. Ask before changing edits the current agent did not make or whose ownership is unclear.
 
-Capture the committed comparison with `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Resolve that merge-base with `git merge-base <fixed-point> HEAD`, then use `git diff <merge-base>` for the full tracked diff, including staged and unstaged edits. Also note `git log <fixed-point>..HEAD --oneline` and `git status --short`; inspect untracked files in scope, since Git diffs omit them.
+## Establish the comparison and requirements
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and there are changes to review, including any untracked files in scope. A bad ref or empty change set should fail here, not inside two parallel sub-agents.
+Honor an explicit comparison point. For the current implementation, use its captured starting revision or snapshot. For a branch or PR review, infer the base from the existing PR, then branch upstream, then `origin/HEAD`. Ask only when ambiguity materially changes the scope. State the inferred comparison point before reviewing.
 
-Review all changes in that set, including edits made before this task. Identify changes the current agent did not make, or whose ownership is unclear. Include them in the audit without attributing them to the current task. Ask the user before changing those edits to fix a finding.
+For a Git base, confirm it resolves with `git rev-parse <base>`. Use `git diff <base>...HEAD` for the committed comparison, resolve `git merge-base <base> HEAD`, and use `git diff <merge-base>` for the full tracked diff, including staged and unstaged edits. Inspect `git log <base>..HEAD --oneline`, `git status --short`, and untracked files in scope. A captured snapshot can isolate task changes in an already dirty tree. Do not treat the current `HEAD` as a past starting revision without evidence. Stop before delegation if the comparison is invalid or the scoped change set is empty.
 
-### 2. Identify the spec source
+Use the user's accepted request, supplied spec, or linked issue as requirements. The conversation is a valid source; do not require a separate document. Read relevant repository specs when they add context. If `docs/agents/issue-tracker.md` exists, follow it for linked issues; otherwise use the documented tracker workflow or available integration.
 
-Look for the originating spec, in this order:
+Ask about missing requirements only when the answer materially affects the review. Otherwise review correctness and standards, and state the requirements coverage limit.
 
-1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.): fetch via the workflow in `docs/agents/issue-tracker.md`.
-2. A path the user passed as an argument.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
+## Review
 
-### 3. Identify the standards sources
+Use one independent reviewer by default. It checks correctness, requirements, and standards together. Use two reviewers when distinct risks justify independent checks, such as concurrency, security, migrations, or preservation of important data, or when the user requests two. State why the second reviewer is needed and give each a clear focus. Risk category alone does not require two reviewers.
 
-Anything in the repo that documents how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md`.
+Give each reviewer the scope, comparison commands or snapshot, untracked files, change ownership, requirements, repository standards, and earlier review coverage. Require a read-only review with no further delegation. Follow the host's delegation tools and the user's model preferences. If independent review is unavailable, report that limit; do not present a local inspection as an independent review. After a terminal provider-capacity failure, stop launching sibling reviewers on that provider and report incomplete coverage.
 
-On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below, a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
+Check:
 
-- **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
-- **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
+- **Correctness:** behavior, failure handling, security, data preservation, concurrency, resource bounds, and affected callers. A defect need not violate a written spec or standard to matter.
+- **Requirements:** missing or incorrect behavior and unrequested scope, against the accepted request or spec.
+- **Standards:** repository instructions, contribution guidance, language conventions, and the smell baseline below. Skip style checks already enforced by tooling; inspect substantive behavior even when tests pass.
 
-Each smell reads *what it is* → *how to fix*; match it against the diff:
+### Smell baseline
+
+These Fowler code smells (*Refactoring*, ch. 3) are judgment calls, not hard violations. Repository standards override them. Flag a smell only when it causes a concrete maintenance problem in scope; do not require speculative refactors or style cleanup. Give reviewers this baseline or its readable path.
 
 - **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
 - **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.
@@ -57,39 +60,14 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 4. Spawn both sub-agents in parallel
+## Report findings
 
-Include the following in the **Standards sub-agent prompt**:
+Report concrete findings with location, impact, evidence, and a practical fix. Label findings as correctness, requirements, or standards. Cite the requirement or standard when claiming a violation. Identify pre-existing findings and distinguish confirmed defects, verification gaps, and optional suggestions.
 
-- The full tracked diff command, untracked files in scope, commit list, and known change ownership.
-- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full. The sub-agent has no other access to it.
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls. Documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Label findings in pre-existing changes. Skip anything tooling enforces. Under 400 words."
+Deduplicate repeated findings and put substantive findings first. State when there are no substantive findings. Summarize what was inspected or tested and any material coverage limits. Do not claim source inspection establishes real desktop input, displayed behavior, or other untested user paths.
 
-Include the following in the **Spec sub-agent prompt**:
+## Recheck and stop
 
-- The full tracked diff command, untracked files in scope, commit list, and known change ownership.
-- The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding, and label findings in pre-existing changes. Under 400 words."
-
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
-
-### 5. Aggregate
-
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings. The two axes are deliberately separate (see _Why two axes_).
-
-End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes. That's the reranking the separation exists to prevent.
-
-### 6. Recheck and stop
-
-When fixes are authorized, address substantive findings and recheck the affected behavior and relevant tests. Reuse the rest of the review; do not restart a broad review after every fix. Broaden the recheck only when a fix affects other paths or new evidence reveals a substantive problem.
+When fixes are authorized, address substantive findings and recheck affected behavior and relevant tests locally. Reuse the rest of the review. Another independent review requires a new material risk or an unresolved substantive concern; limit it to the affected changes and interactions.
 
 Stop when substantive findings are resolved and affected checks pass. Report remaining minor concerns without pursuing cleanup or speculative improvements unless the user requests them. Do not dismiss explicit requirements, security risks, data loss, or correctness failures as nitpicks. A review-only request does not authorize fixes.
-
-## Why two axes
-
-A change can pass one axis and fail the other:
-
-- Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
-- Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
-
-Reporting them separately stops one axis from masking the other.

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Commit Work"
-  short_description: "Organize completed work into cohesive commits"
-  default_prompt: "Use $commit-work to organize this completed work into cohesive local commits."
-policy:
-  allow_implicit_invocation: true

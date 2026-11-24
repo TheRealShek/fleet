@@ -19,8 +19,7 @@ Use these when their task conditions apply. Global and task instructions take pr
 | --- | --- |
 | [rust-conventions](../rust-conventions/SKILL.md) | Writing or changing Rust code, not merely reading it. |
 | [go-conventions](../go-conventions/SKILL.md) | Writing or changing Go code, not merely reading it. |
-| [code-review](../code-review/SKILL.md) | Unreviewed medium/complex changes or unreviewed changes before pull requests. |
-| [commit-work](../commit-work/SKILL.md) | When a scoped local commit helps complete authorized work. |
+| [code-review](../code-review/SKILL.md) | Review risky changes or explicitly requested code audits. |
 | [diagnosing-bugs](../diagnosing-bugs/SKILL.md) | Hard bugs, performance issues, or unsuccessful simpler debugging. |
 | [pr-file](../pr-file/SKILL.md) | Preparing or updating pull requests. |
 | [write-like-me](../write-like-me/SKILL.md) | Writing beyond direct replies, including documents, posts, comments, and PR text. |
@@ -43,6 +42,6 @@ These require the user to name the skill, except `html-communication`, which req
 ## Permissions and boundaries
 
 - Only `code-review` and `grill-with-docs` may use subagents without a separate user request. Other skills do not gain delegation permission by appearing here.
-- Skip small or redundant code reviews. Reuse a review covering the final diff and recheck affected code after fixes.
+- Follow `code-review`'s trigger, skip, and review-reuse rules.
 - Skill discovery does not authorize edits, commits, publishing, messaging, or desktop interaction beyond the user's task. Preserve read-only requests and explicit restrictions.
 - Keep the `write-like-me` and `unslop` workflows separate. Follow the selected skill's instructions and the user's requested experiment.
