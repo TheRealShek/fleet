@@ -61,7 +61,8 @@ Skills Root Path: `/Drive2/Coding_Skills/Personal/fleet/.agents/skills/`
 
 - Make local commits only for complete, scoped work from the current task. Give each commit one clear purpose, keep tests with the code they verify, and order commits by dependency so intermediate commits build and stay testable.
 - Group logic, UI, documentation, and CI/CD changes into separate commits when it helps review. If a change is confined to one area, keep it in a single commit. Do not split commits by individual file or work order.
-- Stage cleanly. Partially stage mixed files, exclude unrelated edits or sensitive data, and never add co-author trailers. Match the repository's existing commit message style.
+- Stage cleanly. Partially stage mixed files, exclude unrelated edits or sensitive data, and never add co-author trailers.
+- Format commit subjects as `<type>(<scope>): <imperative summary>` under 72 characters, using types like `feat`, `fix`, `docs`, `test`, `refactor`, or `chore`, and 1 to 2 words for scope (e.g. `fix(player): validate subtitle attachments off GTK`). State the outcome rather than file lists, and add a body only for non-obvious rationale.
 - Use authenticated `gh`, not anonymous `curl`.
 - Push only when I authorize it. Asking you to open, update, or babysit a PR authorizes the pushes it needs.
 - A repo is mine if its owner is `TheRealShek` (case-insensitive). Check `git remote get-url origin` first, and query `gh` only if that doesn't settle it.
