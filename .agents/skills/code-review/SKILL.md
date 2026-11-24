@@ -8,10 +8,10 @@ description: Review risky changes or explicitly requested code audits.
 ## Decide whether to review
 
 - Review when explicitly requested, within the requested scope. Honor repository-specific overrides and the user's limits.
-- Automatically review unreviewed changes with meaningful correctness, security, data-preservation, concurrency, resource-lifetime, or integration risks. Name the concrete risk before launching a reviewer. File count and line count do not decide this.
-- Skip automatic review for routine wording, formatting, static appearance, and simple configuration-value changes when they introduce none of those risks. A small diff can still qualify when it changes behavior with those risks.
-- A commit, push, or PR request alone does not require an independent review. Still inspect the diff and run relevant checks.
-- Review a completed change set after relevant checks and before publishing or activating consequential behavior. Do not automatically review each intermediate adjustment. A new substantive request in the same conversation can justify another review.
+- Review before handing off substantial or autonomous work whenever changes could cause issues downstream. Do not wait only for commits or PRs.
+- Automatically review unreviewed changes with meaningful correctness, security, data-preservation, concurrency, resource-lifetime, multi-module, or integration risks.
+- Skip automatic review for routine wording, formatting, static appearance, isolated test updates, and simple configuration-value changes that carry no downstream risks.
+- Review a completed change set after relevant checks and before publishing, activating consequential behavior, or declaring task completion. Do not automatically review each intermediate adjustment. A new substantive request in the same conversation can justify another review.
 
 ## Set the scope and reuse coverage
 
@@ -35,7 +35,7 @@ Ask about missing requirements only when the answer materially affects the revie
 
 Use one independent reviewer by default. It checks correctness, requirements, and standards together. Use two reviewers when distinct risks justify independent checks, such as concurrency, security, migrations, or preservation of important data, or when the user requests two. State why the second reviewer is needed and give each a clear focus. Risk category alone does not require two reviewers.
 
-Give each reviewer the scope, comparison commands or snapshot, untracked files, change ownership, requirements, repository standards, and earlier review coverage. Require a read-only review with no further delegation. Follow the host's delegation tools and the user's model preferences. If independent review is unavailable, report that limit; do not present a local inspection as an independent review. After a terminal provider-capacity failure, stop launching sibling reviewers on that provider and report incomplete coverage.
+Give each reviewer the scope, comparison commands or snapshot, untracked files, change ownership, requirements, repository standards, and earlier review coverage. Require a read-only review with no further delegation. Follow the host's delegation tools and the user's model preferences. If independent review fails or is unavailable, do not silently skip review or substitute local inspection. Stop and ask the user whether to try another review approach, model, or proceed without it.
 
 Check:
 

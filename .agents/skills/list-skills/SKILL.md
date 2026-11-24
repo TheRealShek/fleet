@@ -19,7 +19,7 @@ Use these when their task conditions apply. Global and task instructions take pr
 | --- | --- |
 | [rust-conventions](../rust-conventions/SKILL.md) | Writing or changing Rust code, not merely reading it. |
 | [go-conventions](../go-conventions/SKILL.md) | Writing or changing Go code, not merely reading it. |
-| [code-review](../code-review/SKILL.md) | Review risky changes or explicitly requested code audits. |
+| [code-review](../code-review/SKILL.md) | Substantial changes before handoff that could cause issues downstream. |
 | [diagnosing-bugs](../diagnosing-bugs/SKILL.md) | Hard bugs, performance issues, or unsuccessful simpler debugging. |
 | [pr-file](../pr-file/SKILL.md) | Preparing or updating pull requests. |
 | [write-like-me](../write-like-me/SKILL.md) | Writing beyond direct replies, including documents, posts, comments, and PR text. |
