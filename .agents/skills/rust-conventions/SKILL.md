@@ -5,114 +5,85 @@ description: Use when writing or changing Rust code.
 
 # Rust conventions
 
-Write idiomatic Rust that fits the codebase and is easy to understand.
-
-Follow repository instructions when they conflict with these conventions.
+Follow repository instructions first when they conflict with this skill.
 
 ## Error handling
 
-- Use typed errors, often with `thiserror`, in libraries and reusable modules.
-- Use `anyhow` at application boundaries when callers do not need to inspect specific error variants.
-- Represent expected failures with `Result` and propagate them with `?` or handle them explicitly. Do not turn expected failures into panics with `unwrap()` or `expect()`.
-- Prefer pattern matching (`match`, `if let`, or `let ... else`) over checking a variant and then calling `unwrap()`. Bind the value in the pattern so correctness does not depend on a separate runtime check.
-- For a documented invariant whose violation indicates a bug, `expect()` is acceptable when the invariant cannot be expressed in the type system. Explain why success is expected in its message. Both `unwrap()` and `expect()` are fine in tests when failure should fail the test.
+- Match the error crates already in `Cargo.toml` (such as `thiserror`, `anyhow`, `eyre`, or `miette`) or manual `Error` implementations before adding a new dependency.
+- Use typed errors in libraries and reusable modules.
+- Use boundary error types (such as `anyhow` or `eyre`, when already used) at application boundaries where callers do not need to match on specific variants.
+- Return `Result` for expected failures and propagate with `?` or handle them explicitly. Never turn expected failures into panics with `unwrap()` or `expect()`.
+- Use `match`, `if let`, or `let ... else` instead of checking `is_some()` or `is_ok()` and calling `unwrap()`.
+- Only use `expect()` in production code for an invariant that cannot be expressed in the type system, and explain why it holds in the message. Both `unwrap()` and `expect()` are fine in tests.
 
 ## Ownership and borrowing
 
-- When ownership is unnecessary, prefer `&T` for shared access and `&mut T` for exclusive access. Pass small, cheaply copied values such as `bool` or `usize` by value when clearer. Do not assume every `Copy` type is cheap to copy.
-- For borrowed, immutable inputs, accept the data itself rather than its container: prefer `&T` over `&Box<T>`, `&[T]` over `&Vec<T>`, `&str` over `&String`, and `Option<&T>` over `&Option<T>`. This lets callers borrow from different storage types without copying. Keep a specific type when its representation matters, such as non-linear text in a Rope or Cord.
-- Do not add `.clone()` only to satisfy the borrow checker. Understand the ownership issue and fix the design when possible.
+- Borrow (`&T` or `&mut T`) when ownership is not needed. Pass small, cheap `Copy` values like `bool` or `usize` by value, and do not assume every `Copy` type is cheap to copy.
+- For immutable borrowed inputs, accept borrowed views instead of borrowed containers: `&T` over `&Box<T>`, `&[T]` over `&Vec<T>`, `&str` over `&String`, and `Option<&T>` over `&Option<T>`. Keep a concrete type when its representation matters (like a `Rope`) or when mutating buffer length (`&mut Vec<T>`, `&mut String`).
+- Never add `.clone()` on owned data just to satisfy the borrow checker; fix the ownership flow instead. Cloning cheap handles like `Arc`, `Bytes`, or channel senders to satisfy `'static` bounds in spawned tasks or closures is fine.
+
+## Async
+
+- Never block an async executor thread with synchronous I/O (`std::fs`), `std::thread::sleep`, or heavy CPU work. Move blocking work to `tokio::task::spawn_blocking` or an equivalent pool.
+- Never hold any synchronous lock guard (`std::sync::Mutex`, `std::sync::RwLock`, `parking_lot`, or `RefCell`) across an `.await` point. Drop the guard before awaiting, or use an async-aware lock only when you actually need to hold it across `.await`.
 
 ## Abstractions
 
-- Prefer a simple, concrete implementation. Add traits, generics, or other abstractions when they solve a current problem or simplify the code. Do not add them for hypothetical flexibility.
-- Prefer `#[derive(...)]` when the generated behavior and trait bounds are appropriate. Implement the trait manually when deriving would add unnecessary generic bounds or produce unsuitable behavior.
-- In library function parameters, prefer generics (`T: Trait` or `impl Trait`) over `dyn Trait`. Static dispatch allows more compiler optimizations. Use dynamic dispatch when needed, including when code size matters, and check that the trait is dyn compatible.
-- Define a trait to support generic bounds, accept or return `impl Trait` or `dyn Trait`, or extend another type through an extension trait. Use inherent implementations for other functionality. Do not define traits merely to organize code.
+- Start with concrete types and functions. Add traits or generics only when they solve a current problem.
+- Use `#[derive(...)]` when the generated bounds and behavior fit. Implement the trait manually when deriving adds unwanted generic bounds.
+- Prefer static dispatch (`T: Trait` or `impl Trait`) over `dyn Trait` in library parameters unless you need heterogeneous collections or smaller code size.
+- Define traits for generic bounds, `impl Trait` / `dyn Trait`, or extension traits. Use inherent `impl` blocks for regular methods instead of creating single-implementation traits just to group code.
 
-## Naming
+## Naming and conversions
 
-- Follow standard-library method naming and receiver conventions. Use `as_foo` for a cheap borrowed view, `to_foo` for a conversion that preserves the source, and `into_foo` for a conversion that consumes it. A `to_foo` method usually borrows its source but may take a `Copy` value by value.
-- Give lifetimes descriptive names, especially on types. Anonymous lifetimes (`'_`) are fine where they work. Single-letter names are fine for very generic abstractions such as `Cow`, simple input/output relationships, and local higher-ranked bounds such as `for<'a>`. Use descriptive names when more than two local lifetimes are needed.
-- Give generic parameters short names related to what they represent, ideally reflecting their main trait bound. Single letters are fine when meaningful. Use `T` or `U` for broadly applicable, relatively unbounded types such as `Vec<T>`.
-- Give extension traits an `Ext` suffix, such as `ForeignTypeExt`.
-- Prefer `new()` for the primary constructor and descriptive names such as `with_capacity()` for alternatives. A constructor named `new()` may return a `Result`. Use `try_new()` when distinguishing a fallible constructor from an infallible counterpart. Follow established repository naming.
-- Implement `From` when a conversion is infallible, lossless, value-preserving, and obvious. Use `TryFrom` for fallible conversions when the source and destination types identify the intended conversion. Use descriptive constructors such as `from_le_bytes()` when the conversion requires an explicit policy choice, even if it cannot fail.
-- Avoid abbreviations unless they are established and clear in context.
+- Follow std receiver conventions: `as_foo` for a cheap borrowed view, `to_foo` for a conversion that keeps the source, and `into_foo` for one that consumes it.
+- Give extension traits an `Ext` suffix (for example, `ForeignTypeExt`).
+- Use `new()` for the primary constructor (it may return `Result`), `try_new()` when an infallible `new()` also exists, and descriptive names like `with_capacity()` for variants.
+- Implement `From` only for infallible, lossless, obvious conversions, and `TryFrom` when the types alone make the fallible conversion clear. Use named constructors like `from_le_bytes()` whenever a conversion makes a policy choice.
 
 ## Getters and setters
 
-- Use `foo()` for a getter returning `&T`, or `T` by value when `T: Copy`.
-- Use `foo_mut()` for a getter returning `&mut T`.
-- Use `take_foo()` to return the old value and leave `None` or another documented default state.
-- Use `set_foo()` for a setter that takes `T` by value.
-- Use `replace_foo()` for a setter that returns the old value.
-- Use `with_foo()` or `with_mut_foo()` for an accessor that passes a shared or mutable borrow to a closure and returns the closure's result. For example, call it as `object.with_foo(|foo| use_foo(foo))`. This can keep an interior-mutability guard, such as one from `Mutex` or `RefCell`, scoped to the closure.
+- Name getters `foo()` (returning `&T`, or `T` when `T: Copy`) and mutable getters `foo_mut()` (returning `&mut T`).
+- Use `set_foo()` to overwrite a value, `replace_foo()` when returning the old value, and `take_foo()` to return the old value while leaving `None` or a documented default.
+- For scoped guard accessors (distinct from `with_foo(mut self, value: T) -> Self` builders), use `with_foo()` or `with_mut_foo()` with a closure so interior-mutability guards (`Mutex`, `RefCell`) stay scoped to the closure.
 
-## Readability
+## Readability and spacing
 
-- Prefer direct, idiomatic code over clever shortcuts. Use an explicit implementation when it is easier to follow.
-- Add enough explicit types for a reader familiar with the codebase to understand inferred types. Prefer annotations on variable declarations over turbofish syntax, especially for generic return types such as `.into()` or `.parse()` and results of complex iterator chains. When turbofish syntax is required, use `_` for type arguments that can remain inferred.
-- When matching a `#[non_exhaustive]` enum outside its defining crate, include the required wildcard arm for future variants. List known variants explicitly when their handling matters. Inside the defining crate, prefer exhaustive matching when adding a variant should require reviewing each match. Use `if let` or `let ... else` when only specific variants matter.
-- Avoid needless type complexity and indirection.
-- Separate logical steps with blank lines so each block carries one idea. Keep related statements together, and put setup, the main step, and cleanup apart from each other.
-- Split a function when it mixes distinct jobs or when a reader needs the signature to recall what the body does. Prefer a few focused functions over one long one.
+- Put blank lines between logical steps (setup, main work, cleanup) so the code breathes and each block holds one idea.
+- Split a function when it mixes distinct jobs or gets hard to follow without scrolling back to its signature.
+- Prefer variable type annotations (`let x: T = s.parse()?`) over turbofish (`s.parse::<T>()?`) when inferred types are not obvious. If turbofish is required, use `_` for inferable arguments.
+- Inside the defining crate, prefer exhaustive `match` arms without a wildcard `_ =>` so adding a variant forces reviewing every match. Use `if let` or `let ... else` when only one variant matters.
 
 ## Iterators and loops
 
-- Use a loop or named intermediate values when they make an iterator or combinator chain easier to understand. Avoid long, complex chains, especially those that mix conditionals with mutations of external state.
-- Move long or complex combinator chains out of `for` loop headers into meaningfully named variables. Keep simple expressions such as `for item in items.iter().rev()` inline when their purpose is clear.
 - Prefer a `for` loop over `Iterator::for_each` unless there is a clear reason to use the combinator.
-- Prefer short combinator chains when they express the logic clearly. Use operations such as `.any()` when they already capture the intended behavior instead of recreating that logic in a loop.
-
-## Comments
-
-- Write for a reader new to the file. Explain the local purpose, flow, and non-obvious relationships. Link to broader design documentation when needed instead of repeating it.
-- Add a short `//!` module doc when the module's purpose or boundaries are not obvious from its contents. State what the module owns and does not own, and explain how its main pieces fit together when needed.
-- Write `///` doc comments for public APIs and private items whose behavior is not obvious from the signature. State purpose, important behavior, relevant errors, panics, invariants, and usage constraints. Explain connections to surrounding code when they help the reader.
-- Use inline comments for what the code cannot explain: reasons for non-obvious choices, invariants across functions, lifetime assumptions, surprising failures or fallbacks, and blocking or async flow. Introduce dense sections with a brief comment explaining their purpose.
-- Explain meaningful tradeoffs and why the chosen approach fits better than the alternative.
-- Keep comments short by default: one to three lines for a doc comment, one to two inline, up to four for a module doc. Go longer only when an invariant or flow needs the explanation.
-- Remove comments that repeat the code without helping the reader understand it.
+- Keep short, clear combinator chains like `.any()` or `.rev()` inline. When a chain grows long or mixes conditionals with external state mutation, extract intermediate steps into named variables or use a loop.
 
 ## Modules and crate layout
 
-- Follow the repository's import style and `rustfmt` configuration. Otherwise, group items from the same module, such as `use foo::bar::{Bar, Baz};`, and import `foo::Foo` separately instead of nesting a path inside braces as in `use foo::{Foo, bar::Bar};`. Avoid unrelated import reformatting.
-- Organize modules around a clear responsibility, not one file per function. Keep related types and functions together. Split a file when it contains distinct responsibilities or when moving a cohesive part into its own module makes the code easier to navigate.
-- Prefer `foo.rs` with `foo/bar.rs` for child modules instead of `foo/mod.rs` in new code. Follow the repository's existing layout.
-- Keep implementation modules private when callers do not need them. Use `pub use` when it gives callers a clearer public path.
-- Use the narrowest visibility callers need: keep items private by default, use `pub(super)` or `pub(in path)` for access within a containing module, and use `pub(crate)` when access across the crate is needed. Use `pub` for the intended public API.
-- Put reusable code in the library crate when binaries or integration tests need it. Keep `src/lib.rs` focused on declaring modules and exposing the API, and `src/main.rs` on starting the application.
+- Use `foo.rs` with `foo/bar.rs` for child modules in new code instead of `foo/mod.rs`, unless the repository already uses `mod.rs`.
+- Use the narrowest visibility callers need: private by default, then `pub(super)`, `pub(crate)`, and `pub` only for the intended API. Keep implementation modules private and re-export with `pub use` when helpful.
+- Put shared code in `src/lib.rs` so binaries and integration tests can import it, and keep `src/main.rs` focused on startup.
+- Follow the repository's import style and `rustfmt` settings. Otherwise group items from the same module (`use foo::bar::{Bar, Baz};`) without nesting paths inside braces, and do not reformat unrelated imports.
 
-## Dependencies
+## Documentation and comments
 
-- Use the standard library or existing dependencies for small, straightforward tasks. Do not add a dependency for trivial functionality.
-- Use established, maintained crates for substantial or error-prone functionality instead of reimplementing it.
+- Add `///` doc comments on new `pub` APIs, including `# Errors` and `# Panics` sections when callers need them.
+- Keep inline comments for non-obvious invariants, tradeoffs, or why a workaround exists. Do not add boilerplate docs or remove existing comments in untouched code.
 
-## Performance and allocations
+## Performance and build configuration
 
-- Watch for unnecessary allocations, clones, copies, intermediate collections, and conversions. Remove them when the simpler alternative remains clear and idiomatic.
-- Optimize when performance matters or the code is on a clear hot path. Do not complicate code for speculative gains.
-
-## Build configuration
-
-- Preserve the existing Cargo compiler-wrapper and build-cache configuration.
+- Avoid gratuitous intermediate allocations (like `.collect::<Vec<_>>().into_iter()`), clones, and conversions when a direct iterator or borrow is just as clear.
+- Preserve existing `.cargo/config.toml` compiler-wrapper and build-cache settings.
 
 ## Unsafe Rust
 
-- Prefer a safe design when practical. Use `unsafe` only when the task requires it.
-- Document unsafe functions and traits with a `# Safety` section stating the obligations callers or implementers must uphold.
-- Explain why each unsafe block and unsafe implementation satisfies its safety obligations in a `SAFETY:` comment. Refer to an existing contract or proof when appropriate. Even a single unsafe operation needs justification; keep the explanation proportional to its obligations.
-
-## Tests
-
-- Add or update relevant tests when behavior changes.
-- Test observable behavior rather than implementation details.
-- Add tests when they cover meaningful behavior, not just to increase coverage or test count.
+- Avoid `unsafe` unless the task requires it.
+- Document every `unsafe` function or trait with a `# Safety` section listing caller or implementer obligations.
+- Add a `// SAFETY:` comment above every `unsafe` block and `unsafe impl` explaining why those obligations hold.
 
 ## Final check
 
-After writing or changing Rust code:
-
-- Run `cargo fmt --check` and `cargo clippy --all-targets`. If `cargo fmt --check` reports only files you changed, run `cargo fmt`. If it reports files you did not change, leave them alone and mention it in the handoff. Fix clippy issues introduced by the change and report any checks that could not run.
-- Review the final diff against the applicable rules in this skill. Fix violations and explain any rule that could not be followed.
+- Run `cargo fmt --check`, `cargo clippy --all-targets`, and `cargo test`. In workspaces, scope `clippy` and `test` to the affected package (`-p <crate>`) first, then run broader checks if needed.
+- If `cargo fmt --check` flags only files you edited, run `cargo fmt`. If it flags untouched files, format only your changed files with `rustfmt --edition <year> <file.rs>` (matching `Cargo.toml`) and mention the untouched files.
+- Fix any clippy warnings or test failures introduced by your change, and report any check that could not run (such as missing feature flags or live services).
