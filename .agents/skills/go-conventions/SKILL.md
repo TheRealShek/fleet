@@ -13,6 +13,11 @@ Write clear, idiomatic Go. Repository instructions take precedence.
 - Keep `main` limited to signals and exit status; put setup, execution, and cleanup in `run(ctx context.Context) error`.
 - Prefer concrete types. Define small interfaces (one or two methods) in the consuming package only for current needs. Prefer duplication over a vague helper; extract only on the fourth truly identical occurrence.
 
+## Modern Go and standard library
+
+- Respect the Go version in `go.mod` and prefer its standard library APIs over manual loops or helpers (`slices.Backward`, `slices.Contains`, `slices.Clone`, `maps.Keys`, `strings.SplitSeq`, `cmp.Or`, `min`/`max`, `for i := range n`).
+- Consume stdlib iterators when ranging, but keep returning plain slices from your own functions unless lazy streaming or avoiding large allocations is a real requirement.
+
 ## Ownership and errors
 
 - Put `context.Context` first, never in a struct. Keep context creation, lifetime, and cancellation ownership explicit across callers and helpers.
@@ -32,7 +37,7 @@ Write clear, idiomatic Go. Repository instructions take precedence.
 
 - Write direct code, shallow control flow, and concise names that read clearly at the call site. Keep related names consistent, make real differences visible, and extract cohesive details only when they obscure the flow. State naming objections in one line and let the user decide.
 - Aim for ~100 columns without fighting `gofmt` or clarity. Use a named options struct with named fields when related arguments make signatures long or positional calls unclear; keep `ctx` separate and first, and never add a struct solely for line length.
-- Give exported identifiers concise doc comments starting with their names; comment private functions only when unclear. Use inline comments for why, invariants, failure behavior, and request flow.
+- Give exported identifiers concise doc comments starting with their names, and give private functions a brief comment unless their name and signature make what they do immediately obvious. In multi-step functions (>40 lines), add one brief phase comment per logical stage to show the flow, plus inline comments for non-obvious why, invariants, and failure behavior; never narrate individual statements.
 - On request wrappers and forwarding (`http.HandlerFunc`, `ReverseProxy`, clones, flushers), comment where the request enters, what changes, and which target receives it next.
 
 ## Verification
