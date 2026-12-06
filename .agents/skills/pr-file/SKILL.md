@@ -59,27 +59,27 @@ Omit unchanged internals and repeated prose. Do not invent calls or imply that a
 
 ## Write
 
-Use the repository's PR template when present. Otherwise, use the title and description format below.
+Write so a reviewer can tell what changed, why it matters, and how risky or urgent it is in 30 seconds without reading the diff. Use the repo's PR template if it has one. Otherwise, use the title and body format below.
 
-Write the title as `<type>(<scope>): <action> - #<issue>`, for example `feat(analytics): report connected client platforms - #8481`. The type says what kind of change it is, the scope names the main area touched, and the action says what the PR does. Include only a verified issue number; omit the suffix when there is no issue.
+Write the title as `<type>(<scope>): <action> - #<issue>`, for example `feat(analytics): report connected client platforms - #8481`. The type says what kind of change this is, the scope names the area touched, and the action states the user-facing or system outcome instead of internal code mechanics. Add the issue suffix only when you have a verified issue number.
 
-Cover these points in order. Headings and bold labels are optional:
+Include these sections in order. Always use the exact `##` heading for every section you include, never merge two sections under one heading or rename them, and skip any optional item that does not apply instead of making things up:
 
-- Explain the problem and why it matters in one short paragraph.
-- Describe the resulting behavior in a short paragraph or at most five bullets.
-- Summarize validation and results in at most three bullets. If nothing ran, say `Not run` and why.
-- Add a verified issue reference when applicable.
-- Include material limitations or tradeoffs only when they affect review or use.
-
-Use `Fixes #123` only when the PR fully resolves the issue and targets the default branch. Use `Related to #123` for similar, overlapping, partial, or non-default-branch work. Never guess an issue number.
+1. `## Breaking changes` **(Optional):** Put breaking changes and migration steps first if there are any. Otherwise skip this.
+2. `## Motivation and impact` **(Required):** State what is broken or missing, who or what it hits, and why this change matters in one short paragraph.
+3. `## What changed` **(Required):** Describe what changed and how the system behaves now in one short paragraph or at most five bullets. When adding a rule, filter, or security boundary, include one tiny concrete example showing what passes and what is rejected.
+4. `## Validation and results` **(Required):** List what ran and what passed or failed in at most three bullets, including independent code review if one ran. If nothing ran, write `Not run` and say why.
+5. `## Tradeoffs and risk` **(Optional):** Note material limits, tradeoffs, review risks, or rollback steps only when they affect review or use. Otherwise skip this.
+6. **Issue link (Optional):** Add a standalone verified issue line when one applies: use `Fixes #123` or `Closes #123` only when the PR fully resolves the issue and targets the default branch, and use `Part of #123` or `Related to #123` for partial, follow-up, or non-default-branch work. Never guess an issue number, and skip this when no issue applies.
+7. `> [!NOTE]` **(Required):** End with a GitHub `[!NOTE]` blockquote naming the company and model that worked on the PR, plus the reviewer model if a separate model reviewed it (for example, `> [!NOTE]` followed by `> Google Gemini 4 Hydrogen worked on this PR. Reviewed by OpenAI GPT-6.2 Sol.`). Omit the second sentence when no separate model reviewed it. Never mention reasoning effort, and never mention the user or imply they were overseeing or absent.
 
 ## Description limits
 
 - Keep the description under 200 words, excluding screenshot markup, Mermaid blocks, and required template boilerplate. Treat this as a ceiling, not a target.
 - Keep the whole description easy to scan, including diagrams and screenshots. Excluding Mermaid syntax from the word limit does not justify extra diagrams.
-- Summarize related changes together. Omit file-by-file inventories, repeated checks, and debugging history.
+- Group related changes together. Skip file-by-file inventories, repeated checks, and debugging history.
 - State what validation passed, failed, or was skipped. Keep details that affect confidence in the change.
-- Put breaking changes first. Exceed the word limit only for necessary breaking-change or migration instructions, or when the user requests more detail.
+- Exceed the 200-word limit only for necessary breaking-change or migration instructions, or when the user asks for more detail.
 
 ## Open and Verify
 
