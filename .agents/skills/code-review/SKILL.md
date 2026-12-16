@@ -38,6 +38,8 @@ Use one independent reviewer per review. Give them fresh context and ask them to
 Make the scoped changes and the user's accepted request or spec accessible to the reviewer. Use this brief:
 
 > Your role is to independently review the changes for correctness, security, and code quality. Flag any meaningful deviation from what the user asked for, including missing behavior or work that went beyond the request. Tell the main agent what you found, why it matters, and what evidence supports it. Say when you're unsure.
+>
+> For new or modified Go or Rust code under review, read the matching `go-conventions` or `rust-conventions` skill and cite the rule for each violation. Apply this check only to new or modified code. Follow repository instructions if they conflict.
 
 Keep the review read-only and use no further delegation. Follow the host's delegation tools and the user's model preferences. If independent review fails or is unavailable, stop and ask the user whether to try another review approach, model, or proceed without it.
 
@@ -46,7 +48,7 @@ The reviewer checks:
 - **Correctness:** behavior, failure handling, data preservation, concurrency, resource bounds, and affected callers. A defect need not violate a written spec or standard to matter.
 - **Requirements:** missing or incorrect behavior and unrequested scope, against the accepted request or spec.
 - **Security:** follow changed trust boundaries. Check who can perform each action, how untrusted input is handled, and whether sensitive data can leak.
-- **Code quality:** check whether the code is easy to understand, test, and change. Flag unnecessary complexity, duplicated rules that can drift, and abstractions that make behavior harder to follow. Explain the concrete cost of each finding.
+- **Code quality:** check whether the code is easy to understand, test, and change. Flag unnecessary complexity, duplicated rules that can drift, and abstractions that make behavior harder to follow. Explain the concrete cost of each finding. Flag overengineering when abstractions, indirection, or configuration make the code harder to read, test, or maintain, and explain how a simpler approach could meet the same requirements.
 - **Standards:** repository instructions, contribution guidance, language conventions, and the smell baseline below. Skip style checks already enforced by tooling; inspect substantive behavior even when tests pass.
 
 ### Smell baseline
