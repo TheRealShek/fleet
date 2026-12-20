@@ -35,11 +35,11 @@ Ask about missing requirements only when the answer materially affects the revie
 
 Use one independent reviewer per review. Give them fresh context and ask them to form their own judgment.
 
-Make the scoped changes and the user's accepted request or spec accessible to the reviewer. Use this brief:
+Make the scoped changes, the user's accepted request or spec, and a readable path to any applicable convention skill accessible to the reviewer. Use this brief:
 
 > Your role is to independently review the changes for correctness, security, and code quality. Flag any meaningful deviation from what the user asked for, including missing behavior or work that went beyond the request. Tell the main agent what you found, why it matters, and what evidence supports it. Say when you're unsure.
 >
-> For new or modified Go or Rust code under review, read the matching `go-conventions` or `rust-conventions` skill and cite the rule for each violation. Apply this check only to new or modified code. Follow repository instructions if they conflict.
+> For new or modified Go or Rust code under review, read the matching `go-conventions` or `rust-conventions` skill (using the provided path if given) and check all applicable sections, including crate or package layout, entry-point thinness, naming, concurrency or async, performance, readability, and comments, not only the areas highlighted in the summary. Cite the rule for each violation on new or modified code, and follow repository instructions if they conflict. If the required conventions file cannot be read, explicitly report that standards coverage is incomplete rather than passing silently.
 
 Keep the review read-only and use no further delegation. Follow the host's delegation tools and the user's model preferences. If independent review fails or is unavailable, stop and ask the user whether to try another review approach, model, or proceed without it.
 
@@ -49,11 +49,11 @@ The reviewer checks:
 - **Requirements:** missing or incorrect behavior and unrequested scope, against the accepted request or spec.
 - **Security:** follow changed trust boundaries. Check who can perform each action, how untrusted input is handled, and whether sensitive data can leak.
 - **Code quality:** check whether the code is easy to understand, test, and change. Flag unnecessary complexity, duplicated rules that can drift, and abstractions that make behavior harder to follow. Explain the concrete cost of each finding. Flag overengineering when abstractions, indirection, or configuration make the code harder to read, test, or maintain, and explain how a simpler approach could meet the same requirements.
-- **Standards:** repository instructions, contribution guidance, language conventions, and the smell baseline below. Skip style checks already enforced by tooling; inspect substantive behavior even when tests pass.
+- **Standards:** repository instructions, contribution guidance, language conventions, and the smell baseline below. Check structural rules that tooling does not catch, including module boundaries and thin entry points (`main`), while skipping formatting or lint checks already enforced by tooling; inspect substantive behavior even when tests pass.
 
 ### Smell baseline
 
-These Fowler code smells (*Refactoring*, ch. 3) are judgment calls, not hard violations. Repository standards override them. Flag a smell only when it causes a concrete maintenance problem in scope; do not require speculative refactors or style cleanup. Give reviewers this baseline or its readable path.
+These Fowler code smells (*Refactoring*, ch. 3) are judgment calls, not hard violations. Repository standards and language conventions (`go-conventions`, `rust-conventions`) override them. Flag a smell only when it causes a concrete maintenance problem in scope; do not require speculative refactors or style cleanup. Give reviewers this baseline or its readable path.
 
 - **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
 - **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.

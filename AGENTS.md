@@ -22,6 +22,7 @@ This repository is my source of truth for reusable AI-agent configuration. I use
 
 - Keep the global skill directories as real directories and link each skill folder individually, using its canonical directory name. Preserve unrelated skills and existing working links.
 - Install these links under the user account on the machine running the T3 Code provider. Antigravity does not use `~/.agents/skills/` for global skill discovery; its shared global location is `~/.gemini/config/skills/`.
+- For T3 Code's Antigravity provider (`~/.t3/userdata/providers/antigravity/*/config/skills/`), keep it as a real directory mirrored from `.agents/skills/` (and `/usr/share/omarchy/default/agents/skills/` when present) via `scripts/sync-antigravity-skills.sh` (triggered automatically by `.git/hooks/post-commit` and `post-merge`). Antigravity's `read_file` resolves symlinks and blocks targets outside the active workspace or its own config directory. Run `scripts/sync-antigravity-skills.sh` manually if you want uncommitted skill edits reflected immediately in other repos.
 - When renaming a skill, update its global links so none point to the old directory.
 - Verify every linked `SKILL.md` is readable and matches its canonical copy. Check discovery in fresh Codex, Claude, and Antigravity conversations outside Fleet; readable links alone do not verify provider discovery or tool support.
 
@@ -41,5 +42,5 @@ This repository is my source of truth for reusable AI-agent configuration. I use
 
 ## What never to change
 
-- Never replace a shared-skill symlink with a copied directory or maintain separate tool-specific copies.
+- Never replace a shared-skill symlink with a manually maintained copy, except for the automated one-way mirror at `~/.t3/userdata/providers/antigravity/*/config/skills/` managed by `scripts/sync-antigravity-skills.sh`. Never edit files inside that mirror directly.
 - Never move canonical files or change external symlink targets unless I explicitly ask to change the repository structure.

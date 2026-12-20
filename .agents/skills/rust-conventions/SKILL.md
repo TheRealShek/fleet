@@ -11,13 +11,15 @@ Follow repository instructions first when they conflict with this skill.
 
 - Use `foo.rs` with `foo/bar.rs` for child modules in new code instead of `foo/mod.rs`, unless the repository already uses `mod.rs`.
 - Use the narrowest visibility callers need: private by default, then `pub(super)`, `pub(crate)`, and `pub` only for the intended API. Keep implementation modules private and re-export with `pub use` when helpful.
-- Put shared code in `src/lib.rs` so binaries and integration tests can import it, and keep `src/main.rs` focused on startup.
+- Put shared domain and processing logic in `src/lib.rs` so binaries and integration tests can import it.
+- Keep `src/main.rs` thin (startup wiring, `run()`, and exit status only); move argument parsing, command handlers, reporting, and helpers into binary modules such as `src/cli.rs` or `src/report.rs`.
+- Organize code into focused modules by concept or responsibility instead of piling unrelated types and functions into `src/lib.rs` or `src/main.rs`.
 - Follow the repository's import style and `rustfmt` settings. Otherwise group items from the same module (`use foo::bar::{Bar, Baz};`) without nesting paths inside braces, and do not reformat unrelated imports.
 - Preserve existing `.cargo/config.toml` compiler-wrapper and build-cache settings.
 
 ## Types, traits, and API naming
 
-- Start with concrete types and functions. Add traits or generics only when they solve a current problem.
+- Start with concrete types and functions; do not define new custom traits or generic wrappers for a single concrete type unless testing or a public boundary requires polymorphism (standard library trait bounds like `impl Write` or `AsRef<Path>` are fine).
 - Use `#[derive(...)]` when the generated bounds and behavior fit. Implement the trait manually when deriving adds unwanted generic bounds.
 - Prefer static dispatch (`T: Trait` or `impl Trait`) over `dyn Trait` in library parameters unless you need heterogeneous collections or smaller code size.
 - Define traits for generic bounds, `impl Trait` / `dyn Trait`, or extension traits. Use inherent `impl` blocks for regular methods instead of creating single-implementation traits just to group code.
@@ -67,7 +69,7 @@ Follow repository instructions first when they conflict with this skill.
 - Keep control flow shallow with early returns (`return`, `continue`, `let ... else`, `?`) instead of deeply nested `if`, `if let`, or `match` blocks.
 - Break complex conditions or nested calls into named `let` bindings when a line gets hard to scan, keeping borrows and iterators lazy so you never allocate or clone just to name a step.
 - Keep signatures and return types light: do not invent single-use parameter or result structs for internal helpers. Use a named struct instead of a tuple only when returning three or more fields (or an ambiguous pair) or grouping a genuinely large, reused set of options, and keep fields borrowed (`&T`, `&str`, `&[T]`) whenever ownership is not required.
-- Split a function when it mixes distinct jobs or gets hard to follow without scrolling back to its signature.
+- Split a function when it mixes distinct responsibilities (such as parsing, I/O, and formatting) or grows past roughly 40 to 50 lines of nested logic; keep sequential multi-step pipelines in one function only when each stage is flat and clearly separated.
 - Prefer variable type annotations (`let port: u16 = raw_port.parse()?`) over turbofish (`raw_port.parse::<u16>()?`) when inferred types are not obvious. If turbofish is required, use `_` for inferable arguments.
 - Inside the defining crate, prefer exhaustive `match` arms without a wildcard `_ =>` so adding a variant forces reviewing every match. Use `if let` or `let ... else` when only one variant matters.
 - Prefer a `for` loop over `Iterator::for_each` unless there is a clear reason to use the combinator.
@@ -76,7 +78,7 @@ Follow repository instructions first when they conflict with this skill.
 ## Documentation and comments
 
 - Add `///` doc comments on new `pub` APIs, including `# Errors` and `# Panics` sections when callers need them.
-- Give `pub(crate)`, `pub(super)`, and private functions or types a brief `///` comment whenever their name and signature do not make what they do immediately clear.
+- Give `pub(crate)`, `pub(super)`, and private functions or types a brief `///` comment whenever they enforce non-obvious limits, side effects, fallback rules, or invariants not visible from the name and signature.
 - In multi-step functions (around 40+ lines), add one brief `//` phase comment at the top of each logical stage to show the overall flow instead of leaving a wall of code.
 - Keep inline comments focused on non-obvious invariants, ownership or lifetime constraints, tradeoffs, failure behavior, or why a workaround exists; never narrate what a single line of syntax already says, and do not add boilerplate docs or remove existing comments in untouched code.
 

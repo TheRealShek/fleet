@@ -61,17 +61,17 @@ Omit unchanged internals and repeated prose. Do not invent calls or imply that a
 
 Write so a reviewer can tell what changed, why it matters, and how risky or urgent it is in 30 seconds without reading the diff. Use the repo's PR template if it has one. Otherwise, use the title and body format below.
 
-Write the title as `<type>(<scope>): <action> - #<issue>`, for example `feat(analytics): report connected client platforms - #8481`. The type says what kind of change this is, the scope names the area touched, and the action states the user-facing or system outcome instead of internal code mechanics. Add the issue suffix only when you have a verified issue number.
+Write the title as `<type>(<scope>): <outcome>`, for example `feat(analytics): report connected client platforms` or `fix(web): closing a maximized diff no longer reopens it maximized`. Use types like `feat`, `fix`, `perf`, `docs`, `test`, `refactor`, `ci`, `build`, `chore`, or `revert`. Prefer the package or module name as the scope, and state the user-facing or system outcome (imperative or plain-language behavioral phrasing) instead of internal code mechanics. Put issue links in the body (`Fixes #123`), not in the title.
 
 Include these sections in order. Always use the exact `##` heading for every section you include, never merge two sections under one heading or rename them, and skip any optional item that does not apply instead of making things up:
 
 1. `## Breaking changes` **(Optional):** Put breaking changes and migration steps first if there are any. Otherwise skip this.
 2. `## Motivation and impact` **(Required):** State what is broken or missing, who or what it hits, and why this change matters in one short paragraph.
 3. `## What changed` **(Required):** Describe what changed and how the system behaves now in one short paragraph or at most five bullets. When adding a rule, filter, or security boundary, include one tiny concrete example showing what passes and what is rejected.
-4. `## Validation and results` **(Required):** List what ran and what passed or failed in at most three bullets, including independent code review if one ran. If nothing ran, write `Not run` and say why.
+4. `## Validation and results` **(Required):** List what ran and what passed or failed in at most three bullets, including independent code review if one ran. For bug fixes, include the failing repro or test output before the fix alongside the passing result, and note anything not verified or skipped. If nothing ran, write `Not run` and say why.
 5. `## Tradeoffs and risk` **(Optional):** Note material limits, tradeoffs, review risks, or rollback steps only when they affect review or use. Otherwise skip this.
 6. **Issue link (Optional):** Add a standalone verified issue line when one applies: use `Fixes #123` or `Closes #123` only when the PR fully resolves the issue and targets the default branch, and use `Part of #123` or `Related to #123` for partial, follow-up, or non-default-branch work. Never guess an issue number, and skip this when no issue applies.
-7. `> [!NOTE]` **(Required):** End with a GitHub `[!NOTE]` blockquote naming the company and model that worked on the PR, plus the reviewer model if a separate model reviewed it (for example, `> [!NOTE]` followed by `> Google Gemini 4 Hydrogen worked on this PR. Reviewed by OpenAI GPT-6.2 Sol.`). Omit the second sentence when no separate model reviewed it. Never mention reasoning effort, and never mention the user or imply they were overseeing or absent.
+7. `> [!NOTE]` **(Required):** End with a GitHub `[!NOTE]` blockquote naming the company and model that worked on the PR, plus the reviewer model if a separate model reviewed it (for example, `> [!NOTE]` followed by `> Google Gemini 4 Helium worked on this PR. Reviewed by OpenAI GPT-6.2 Sol.`). Omit the second sentence when no separate model reviewed it. Never mention reasoning effort, and never mention the user or imply they were overseeing or absent.
 
 ## Description limits
 

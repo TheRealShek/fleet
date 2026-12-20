@@ -23,7 +23,6 @@ Use these when their task conditions apply. Global and task instructions take pr
 | [diagnosing-bugs](../diagnosing-bugs/SKILL.md) | Hard bugs, performance issues, or unsuccessful simpler debugging. |
 | [pr-file](../pr-file/SKILL.md) | Preparing or updating pull requests. |
 | [write-like-me](../write-like-me/SKILL.md) | Writing beyond direct replies, including documents, posts, comments, and PR text. |
-| [tldraw-diagram-maker](../tldraw-diagram-maker/SKILL.md) | Creating or changing TLDraw diagrams. |
 | [list-skills](SKILL.md) | Missing Fleet skill discovery or an explicit request. |
 
 ## Skills requiring a request
@@ -32,12 +31,11 @@ These require the user to name the skill, except `html-communication`, which req
 
 | Skill | When requested |
 | --- | --- |
-| [teach](../teach/SKILL.md) | Explain technical topics from first principles with examples and tradeoffs. |
+| [learn-by-building](../learn-by-building/SKILL.md) | Build one part at a time and explain how it works. |
 | [html-communication](../html-communication/SKILL.md) | Create an HTML PPT. |
 | [frontend-design](../frontend-design/SKILL.md) | Create or reshape frontend visual design. |
 | [grill-with-docs](../grill-with-docs/SKILL.md) | Challenge a design and maintain its domain documentation. |
 | [unslop](../unslop/SKILL.md) | Edit text beyond direct replies to remove AI writing patterns. |
-| [video-script](../video-script/SKILL.md) | Plan technical teaching videos and their speaking cues. |
 
 ## Permissions and boundaries
 

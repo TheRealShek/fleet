@@ -22,11 +22,15 @@ I'm Abhishek, and you're my agent. I like building things, and I try to make com
 
 ## Subagents
 
+**Allowed delegates** — OpenAI: GPT-6.2 Sol (medium), GPT-6.3 Astra (low). Gemini: Gemini 4 Helium (medium).
+
 - Don't use subagents unless I ask or a skill I invoked allows it.
 - Only `code-review` and `grill-with-docs` may use subagents without my request.
-- If I allow a subagent and give no model, use GPT-6.2 Sol or Gemini 4 Hydrogen at medium reasoning effort, whichever is available. In T3 Code, prefer Gemini 4 Hydrogen when an OpenAI model leads the task, and GPT-6.2 Sol when a Gemini model leads it. If the preferred model is unavailable, use the other default if available.
+- In T3 Code, prefer a delegate from the other provider when I don't specify a model.
+- Default to Sol for OpenAI delegates, including most reviews and debugging. Use Astra when you can name a specific, consequential bug risk that Sol is likely to miss. If you're unsure, start with Sol.
+- If the preferred provider is unavailable, use the available provider. If the task calls for Astra and it's unavailable, tell me before falling back.
 - In T3 Code, use the native subagent tool when it supports the requested model and settings. Use `delegate_task` when delegating to another provider or when the task requires T3 Code orchestration.
-- Give a subagent only the task and the context it needs, in under 150 words.
+- Keep subagent briefs under 250 words, written in plain, readable prose with short bullets only for multiple files or checks. Include only what the subagent needs: the goal, exact files or symbols to inspect, relevant context or constraints, and what to report back.
 
 ## Skills
 
@@ -79,7 +83,7 @@ Skills Root Path: `/Drive2/Coding_Skills/Personal/fleet/.agents/skills/`
 - Make local commits only for complete, scoped work from the current task. Give each commit one clear purpose, keep tests with the code they verify, and order commits by dependency so intermediate commits build and stay testable.
 - Group logic, UI, documentation, and CI/CD changes into separate commits when it helps review. If a change is confined to one area, keep it in a single commit. Do not split commits by individual file or work order.
 - Stage cleanly. Partially stage mixed files, exclude unrelated edits or sensitive data, and never add co-author trailers.
-- Format commit subjects as `<type>(<scope>): <imperative summary>` under 72 characters, using types like `feat`, `fix`, `docs`, `test`, `refactor`, or `chore`, and 1 to 2 words for scope (e.g. `fix(player): validate subtitle attachments off GTK`). State the outcome rather than file lists, and add a body only for non-obvious rationale.
+- Format commit subjects as `<type>(<scope>): <summary>` targeting under 72 characters (up to ~85 when needed to preserve the behavior or condition), using types `feat`, `fix`, `perf`, `docs`, `test`, `refactor`, `ci`, `build`, `chore`, or `revert`, and 1 to 2 words for scope (preferring the package or module name, e.g. `fix(player): validate subtitle attachments off GTK`). Use imperative phrasing for `feat`/`refactor`/`chore`, allow plain-language behavioral outcomes ("X no longer...", "X now...") for `fix` and `perf` when clearer, state the outcome rather than file lists, and add a body only for non-obvious rationale.
 
 ### Branches and publishing
 
