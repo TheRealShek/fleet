@@ -1,6 +1,6 @@
 ---
 name: pr-file
-description: Use when preparing or updating pull requests.
+description: Trigger when opening, drafting, or updating a pull request.
 ---
 
 # PR Filing

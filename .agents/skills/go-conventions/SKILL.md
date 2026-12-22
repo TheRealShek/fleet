@@ -1,6 +1,6 @@
 ---
 name: go-conventions
-description: Apply these Go conventions when writing, reviewing, or changing Go code.
+description: Trigger when writing, changing, or reviewing Go code.
 ---
 
 # Go conventions

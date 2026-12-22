@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Use with explicit permission when creating or reshaping frontend visual design.
+description: Trigger only when explicitly asked to design or redesign frontend visuals.
 license: Complete terms in LICENSE.txt
 ---
 

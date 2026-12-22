@@ -1,6 +1,6 @@
 ---
 name: list-skills
-description: Use when Fleet skill discovery is missing or explicitly requested.
+description: Trigger only when skill discovery is missing or asked to list skills.
 ---
 
 # List skills
@@ -17,29 +17,26 @@ Use these when their task conditions apply. Global and task instructions take pr
 
 | Skill | When to use |
 | --- | --- |
-| [rust-conventions](../rust-conventions/SKILL.md) | Writing or changing Rust code, not merely reading it. |
-| [go-conventions](../go-conventions/SKILL.md) | Writing or changing Go code, not merely reading it. |
-| [code-review](../code-review/SKILL.md) | Substantial changes before handoff that could cause issues downstream. |
-| [diagnosing-bugs](../diagnosing-bugs/SKILL.md) | Hard bugs, performance issues, or unsuccessful simpler debugging. |
-| [pr-file](../pr-file/SKILL.md) | Preparing or updating pull requests. |
-| [write-like-me](../write-like-me/SKILL.md) | Writing beyond direct replies, including documents, posts, comments, and PR text. |
-| [list-skills](SKILL.md) | Missing Fleet skill discovery or an explicit request. |
+| [rust-conventions](../rust-conventions/SKILL.md) | Trigger when writing, changing, or reviewing Rust code. |
+| [go-conventions](../go-conventions/SKILL.md) | Trigger when writing, changing, or reviewing Go code. |
+| [code-review](../code-review/SKILL.md) | Trigger when asked for a review or code audit, or before handing off risky changes. |
+| [diagnosing-bugs](../diagnosing-bugs/SKILL.md) | Trigger when a bug resists quick debugging, or when asked to diagnose deeply. |
+| [grill-with-docs](../grill-with-docs/SKILL.md) | Trigger when asked to interview me and finalize a new project or feature spec. |
+| [pr-file](../pr-file/SKILL.md) | Trigger when opening, drafting, or updating a pull request. |
+| [write-like-me](../write-like-me/SKILL.md) | Trigger when writing human-sounding prose in the user's voice (docs, posts, outreach, PRs, bios). |
+| [list-skills](SKILL.md) | Trigger only when skill discovery is missing or asked to list skills. |
 
 ## Skills requiring a request
 
-These require the user to name the skill, except `html-communication`, which requires an explicit request to create an HTML PPT.
+These require the user to ask explicitly.
 
 | Skill | When requested |
 | --- | --- |
-| [learn-by-building](../learn-by-building/SKILL.md) | Build one part at a time and explain how it works. |
-| [html-communication](../html-communication/SKILL.md) | Create an HTML PPT. |
-| [frontend-design](../frontend-design/SKILL.md) | Create or reshape frontend visual design. |
-| [grill-with-docs](../grill-with-docs/SKILL.md) | Challenge a design and maintain its domain documentation. |
-| [unslop](../unslop/SKILL.md) | Edit text beyond direct replies to remove AI writing patterns. |
+| [learn-by-building](../learn-by-building/SKILL.md) | Trigger only when explicitly invoking `learn-by-building`. |
+| [frontend-design](../frontend-design/SKILL.md) | Trigger only when explicitly asked to design or redesign frontend visuals. |
 
 ## Permissions and boundaries
 
 - Only `code-review` and `grill-with-docs` may use subagents without a separate user request. Other skills do not gain delegation permission by appearing here.
 - Follow `code-review`'s trigger, skip, and review-reuse rules.
 - Skill discovery does not authorize edits, commits, publishing, messaging, or desktop interaction beyond the user's task. Preserve read-only requests and explicit restrictions.
-- Keep the `write-like-me` and `unslop` workflows separate. Follow the selected skill's instructions and the user's requested experiment.

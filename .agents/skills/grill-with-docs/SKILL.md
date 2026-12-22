@@ -1,6 +1,6 @@
 ---
 name: grill-with-docs
-description: Use when explicitly invoking grill-with-docs for design questioning and domain documentation.
+description: Trigger when asked to interview me and finalize a new project or feature spec.
 ---
 
 # Grill with Docs

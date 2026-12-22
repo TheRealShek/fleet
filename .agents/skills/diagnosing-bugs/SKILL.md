@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Diagnose medium-to-hard bugs or deepen investigation after simpler debugging attempts have failed.
+description: Trigger when a bug resists quick debugging, or when asked to diagnose deeply.
 ---
 
 # Diagnosing Bugs

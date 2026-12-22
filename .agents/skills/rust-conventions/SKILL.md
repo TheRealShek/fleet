@@ -1,6 +1,6 @@
 ---
 name: rust-conventions
-description: Use when writing or changing Rust code.
+description: Trigger when writing, changing, or reviewing Rust code.
 ---
 
 # Rust conventions
@@ -42,12 +42,22 @@ Follow repository instructions first when they conflict with this skill.
 - Append to existing buffers with `push_str` or `std::fmt::Write` (`write!` / `writeln!`) instead of allocating with `format!()`, and use `Cow<'_, str>` when a transform usually returns the input unchanged.
 - Wrap repeated small reads or writes on `File` and sockets in `BufReader` or `BufWriter`, and store values directly (`Vec<T>`) instead of adding heap indirection (`Vec<Box<T>>`) unless trait objects or large variants require it.
 
+## Dependency exceptions
+
+Prefer these crates for the uses below (only when the project actually needs them). These are exceptions to the global standard-library-first and dependency approval rules. You may add them without asking. Follow stricter repository rules and enable only the features you need.
+
+- **`thiserror`** is required when you need to define a custom error type.
+- **`anyhow`** for reporting errors with context at application boundaries.
+- **`serde`** for structured data, with `serde_json` for JSON or `toml` for TOML.
+- **`clap`** for CLIs with subcommands, multiple flags, or argument validation.
+- **`tracing`** for structured diagnostics, with `tracing-subscriber` to configure output in binaries.
+- **`tokio`** when the application needs an async runtime.
+
 ## Error handling
 
-- Match the error crates already in `Cargo.toml` (such as `thiserror`, `anyhow`, `eyre`, or `miette`) or manual `Error` implementations before adding a new dependency.
 - Use typed errors in libraries and reusable modules.
 - Keep `Err` types small on the stack; box large, rare error payloads so happy-path `Result` returns stay cheap.
-- Use boundary error types (such as `anyhow` or `eyre`, when already used) at application boundaries where callers do not need to match on specific variants.
+- Use `anyhow` or the project's existing boundary error type at application boundaries where callers do not need to match on specific variants.
 - Return `Result` for expected failures and propagate with `?` or handle them explicitly. Never turn expected failures into panics with `unwrap()` or `expect()`.
 - Use `match`, `if let`, or `let ... else` instead of checking `is_some()` or `is_ok()` and calling `unwrap()`.
 - Only use `expect()` in production code for an invariant that cannot be expressed in the type system, and explain why it holds in the message. Both `unwrap()` and `expect()` are fine in tests.

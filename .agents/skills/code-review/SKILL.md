@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review risky changes or explicitly requested code audits.
+description: Trigger when asked for a review or code audit, or before handing off risky changes.
 ---
 
 # Code review
